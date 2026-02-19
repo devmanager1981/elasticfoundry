@@ -6,11 +6,11 @@ This implementation plan converts the Elastic Agent Foundry design into discrete
 
 ## Tasks
 
-- [ ] 1. Complete Core Backend Components
+- [x] 1. Complete Core Backend Components
   - Enhance existing components with missing functionality
   - _Requirements: 1.1-1.6, 2.1-2.5, 3.1-3.6, 4.1-4.6, 5.1-5.5_
 
-- [ ] 1.1 Enhance IngestManager with schema detection and confidence scoring
+- [x] 1.1 Enhance IngestManager with schema detection and confidence scoring
   - Add `detect_schema()` method that analyzes uploaded data
   - Implement `calculate_field_confidence()` for field type detection
   - Default to keyword type when confidence < 0.7 for semantic_text
@@ -18,73 +18,73 @@ This implementation plan converts the Elastic Agent Foundry design into discrete
   - Add `upload_dataset()` method for bulk data ingestion
   - _Requirements: 9.1, 9.2, 9.5_
 
-- [ ] 1.2 Write property test for schema detection confidence
+- [x] 1.2 Write property test for schema detection confidence
   - **Property 17: Schema Detection Confidence**
   - **Validates: Requirements 9.2**
 
-- [ ] 1.3 Add ES|QL type validation to SkillGenerator
+- [x] 1.3 Add ES|QL type validation to SkillGenerator
   - Implement `validate_join_field_types()` to check field type compatibility
   - Add `register_esql_tool()` for custom parameterized ES|QL queries
   - Implement `generate_lookup_join_tool()` with type safety checks
   - Validate ES|QL syntax before tool registration
   - _Requirements: 5.1, 5.2, 5.3, 5.5_
 
-- [ ] 1.4 Write property test for ES|QL join type compatibility
+- [x] 1.4 Write property test for ES|QL join type compatibility
   - **Property 16: ES|QL Join Type Compatibility**
   - **Validates: Requirements 5.2**
 
-- [ ] 1.5 Enhance AgentConfig with mission statement generation
+- [x] 1.5 Enhance AgentConfig with mission statement generation
   - Implement `generate_mission_statement()` for template-based missions
   - Add support for Analyzer, Cleaner, Summarizer, Compliance templates
   - Implement `configure_connectors()` for Slack/Jira integration
   - Update `create_custom_agent()` to accept mission parameter
   - _Requirements: 4.1, 4.2, 4.6, 6.1-6.5, 7.1-7.5_
 
-- [ ] 1.6 Write unit tests for mission statement generation
+- [x] 1.6 Write unit tests for mission statement generation
   - Test each template type generates appropriate mission
   - Test mission statements restrict agent scope
   - _Requirements: 4.1, 4.2_
 
-- [ ] 2. Implement Workflow Orchestrator
+- [x] 2. Implement Workflow Orchestrator
   - Create multi-step workflow management with error handling and rollback
   - _Requirements: 3.1-3.6_
 
-- [ ] 2.1 Create WorkflowOrchestrator class with phase management
+- [x] 2.1 Create WorkflowOrchestrator class with phase management
   - Implement `__init__()` with component dependencies
   - Implement `create_agent_pipeline()` for end-to-end workflow
   - Implement `execute_phase()` with error handling and logging
   - Add workflow_id generation and resource tracking
   - _Requirements: 3.1, 3.3, 3.5_
 
-- [ ] 2.2 Implement rollback mechanism
+- [x] 2.2 Implement rollback mechanism
   - Implement `rollback()` to clean up resources in reverse order
   - Implement `cleanup_orphaned_resources()` for failed workflows
   - Track created resources with workflow_id tags
   - Preserve pre-existing indices during rollback
   - _Requirements: 3.2_
 
-- [ ] 2.3 Write property test for workflow phase ordering
+- [x] 2.3 Write property test for workflow phase ordering
   - **Property 3: Workflow Phase Ordering**
   - **Validates: Requirements 3.1, 3.2, 3.3**
 
-- [ ] 2.4 Write property test for rollback completeness
+- [x] 2.4 Write property test for rollback completeness
   - **Property 18: Rollback Completeness**
   - **Validates: Requirements 3.2**
 
-- [ ] 2.5 Add health check phase
+- [x] 2.5 Add health check phase
   - Verify Elasticsearch connectivity before workflow starts
   - Verify Kibana API accessibility
   - Validate API key permissions
   - Return specific troubleshooting guidance on failures
   - _Requirements: 10.1, 10.2, 10.5_
 
-- [ ] 2.6 Write unit tests for health checks
+- [x] 2.6 Write unit tests for health checks
   - Test Elasticsearch connection failure handling
   - Test Kibana connection failure handling
   - Test API key permission validation
   - _Requirements: 10.1, 10.2, 10.3_
 
-- [ ] 3. Checkpoint - Ensure backend components pass all tests
+- [x] 3. Checkpoint - Ensure backend components pass all tests
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 4. Build Web UI with Elastic EUI Components
