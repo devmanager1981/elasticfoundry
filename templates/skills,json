@@ -1,0 +1,11 @@
+{
+  "search_base": {
+    "tool_id": "kb_search",
+    "description": "Searches the primary knowledge base for factual information about the uploaded dataset."
+  },
+  "stats_tool": {
+    "tool_id": "data_summarizer",
+    "query": "FROM agent-knowledge-base | STATS count = COUNT(*) BY lowercase(text) | LIMIT 10",
+    "description": "Provides a summary of the most common themes in the dataset."
+  }
+}

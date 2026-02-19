@@ -1,0 +1,13 @@
+{
+  "properties": {
+    "text": {
+      "type": "semantic_text"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "timestamp": {
+      "type": "date"
+    }
+  }
+}
