@@ -1,4 +1,0 @@
-# file: F:\ElasticFoundry\foundry\ingest_manager.py
-# hypothesis_version: 6.151.9
-
-[0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.6, 0.7, 0.8, 1.0, 100, 'ELASTIC_API_KEY', 'ELASTIC_ENDPOINT', '_index', '_source', 'body', 'boolean', 'confidence_score', 'content', 'description', 'detected_type', 'double', 'field', 'high_confidence', 'ignore_failure', 'json', 'keyword', 'long', 'lowercase', 'mappings', 'medium_confidence', 'message', 'needs_review', 'notes', 'processors', 'properties', 'r', 'recommendation', 'sample_values', 'schema_analysis', 'semantic_text', 'summary', 'text', 'trim', 'type', 'utf-8']

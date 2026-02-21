@@ -1,4 +1,0 @@
-# file: F:\ElasticFoundry\foundry\agent_config.py
-# hypothesis_version: 6.151.9
-
-[200, 201, 409, '"', "'", '/', '=', 'Analyzer', 'Authorization', 'Cleaner', 'Compliance', 'Content-Type', 'ELASTIC_API_KEY', 'KIBANA_URL', 'Summarizer', 'application/json', 'configuration', 'description', 'id', 'instructions', 'jira', 'kbn-xsrf', 'name', 'slack', 'tools', 'true']

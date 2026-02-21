@@ -1,4 +1,0 @@
-# file: F:\ElasticFoundry\foundry\agent_config.py
-# hypothesis_version: 6.151.9
-
-[200, 201, 409, '"', "'", '/', '=', 'Authorization', 'Content-Type', 'ELASTIC_API_KEY', 'KIBANA_URL', 'application/json', 'configuration', 'description', 'id', 'instructions', 'kbn-xsrf', 'name', 'tools', 'true']

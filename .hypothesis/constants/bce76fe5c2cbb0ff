@@ -1,4 +1,0 @@
-# file: F:\ElasticFoundry\foundry\skill_generator.py
-# hypothesis_version: 6.151.9
-
-[200, 201, 409, '"', "'", '-', '/', '=', 'Authorization', 'Content-Type', 'DELETE', 'DROP', 'ELASTIC_API_KEY', 'ELASTIC_ENDPOINT', 'FROM', 'KIBANA_URL', 'Missing FROM clause', 'TRUNCATE', '_', 'application/json', 'configuration', 'custom', 'description', 'double', 'esql', 'float', 'foundry-generated', 'id', 'integer', 'kbn-xsrf', 'keyword', 'long', 'mappings', 'params', 'properties', 'query', 'search', 'tags', 'text', 'true', 'type', 'unknown']
