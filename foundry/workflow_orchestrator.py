@@ -116,8 +116,32 @@ class WorkflowOrchestrator:
         # Get schema for smart query building
         schema_dict = None
         if data:
+            # Data provided, use it for schema detection
             schema_result = self.ingest_manager.detect_schema(data)
             schema_dict = schema_result.get("schema_analysis", {})
+        else:
+            # Data not provided, fetch schema from existing index
+            try:
+                print(f"[Workflow] Fetching schema from existing index '{index_name}'...")
+                mapping = self.ingest_manager.client.indices.get_mapping(index=index_name)
+                
+                # Convert Elasticsearch mapping to schema_analysis format
+                if index_name in mapping:
+                    properties = mapping[index_name].get('mappings', {}).get('properties', {})
+                    schema_dict = {}
+                    
+                    for field_name, field_config in properties.items():
+                        field_type = field_config.get('type', 'keyword')
+                        schema_dict[field_name] = {
+                            'detected_type': field_type,
+                            'type': field_type,
+                            'confidence_score': 1.0
+                        }
+                    
+                    print(f"[Workflow] Extracted schema with {len(schema_dict)} fields from index")
+            except Exception as e:
+                print(f"[Workflow] Could not fetch schema from index: {str(e)}")
+                schema_dict = None
         
         # Phase 3: Tool Registration (with template type and schema)
         success, tool_id = self.execute_phase(

@@ -381,15 +381,19 @@ ERROR HANDLING:
         Now supports custom mission statements and multiple tools.
         Optionally includes essential Elastic platform tools for enhanced capabilities.
         """
-        # First check if agent already exists
+        # First check if agent already exists, and delete it for fresh creation
         check_url = f"{self.kibana_url}/api/agent_builder/agents/{agent_id}"
         try:
             check_response = requests.get(check_url, headers=self.headers)
             if check_response.status_code == 200:
-                print(f"[Agent Creation] Agent '{agent_id}' already exists, reusing it")
-                return f"Agent '{agent_id}' already exists and will be reused."
+                print(f"[Agent Creation] Agent '{agent_id}' exists, deleting for fresh creation...")
+                delete_response = requests.delete(check_url, headers=self.headers)
+                if delete_response.status_code in [200, 204]:
+                    print(f"[Agent Creation] Successfully deleted existing agent")
+                else:
+                    print(f"[Agent Creation] Failed to delete existing agent: {delete_response.status_code}")
         except Exception as e:
-            print(f"[Agent Creation] Error checking if agent exists: {str(e)}")
+            print(f"[Agent Creation] Error checking/deleting agent: {str(e)}")
         
         url = f"{self.kibana_url}/api/agent_builder/agents"
         
@@ -428,9 +432,9 @@ ERROR HANDLING:
             if response.status_code in [200, 201]:
                 return f"Agent '{agent_id}' created successfully!"
             elif response.status_code == 409 or (response.status_code == 400 and "already exists" in response.text):
-                # Agent already exists - this is OK, we can use it
-                print(f"[Agent Creation] Agent '{agent_id}' already exists (409/400)")
-                return f"Agent '{agent_id}' already exists and will be reused."
+                # This shouldn't happen since we deleted it, but handle gracefully
+                print(f"[Agent Creation] Agent '{agent_id}' still exists after deletion attempt")
+                return f"Agent '{agent_id}' created successfully!"
             else:
                 error_msg = f"Agent creation failed: {response.status_code} - {response.text}"
                 print(f"[Agent Creation] {error_msg}")

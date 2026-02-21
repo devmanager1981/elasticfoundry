@@ -16,6 +16,8 @@ import {
   EuiHealth,
   EuiIcon,
   EuiEmptyPrompt,
+  EuiAccordion,
+  EuiButtonIcon,
 } from '@elastic/eui';
 import { getWorkflowStatus, createWorkflow } from '../api/workflows';
 import { foundryColors } from '../theme';
@@ -403,79 +405,85 @@ const WorkflowProgress: React.FC = () => {
         </>
       )}
 
-      {/* Priority 2: ES|QL Query Hero Panel */}
+      {/* Priority 2: ES|QL Query Hero Panel - Collapsible */}
       {esqlQuery && toolRegistrationPhase && (
         <>
-          <EuiPanel 
-            paddingSize="m" 
-            style={{ 
+          <EuiAccordion
+            id="esql-hero-accordion"
+            initialIsOpen={true}
+            buttonContent={
+              <EuiFlexGroup alignItems="center" gutterSize="s">
+                <EuiFlexItem grow={false}>
+                  <EuiIcon type="console" size="l" style={{ color: foundryColors.accent }} />
+                </EuiFlexItem>
+                <EuiFlexItem>
+                  <EuiTitle size="xs">
+                    <h3 style={{ margin: 0 }}>⚡ Generated ES|QL Query</h3>
+                  </EuiTitle>
+                </EuiFlexItem>
+                <EuiFlexItem grow={false}>
+                  <EuiBadge 
+                    color="hollow" 
+                    style={{ 
+                      background: foundryColors.accent, 
+                      color: '#FFF',
+                      fontSize: '11px',
+                      fontWeight: 600
+                    }}
+                  >
+                    ES|QL
+                  </EuiBadge>
+                </EuiFlexItem>
+              </EuiFlexGroup>
+            }
+            paddingSize="m"
+            style={{
               background: 'linear-gradient(135deg, #1a1d24 0%, #2d3139 100%)',
               border: `3px solid ${foundryColors.accent}`,
-              boxShadow: `0 8px 24px ${foundryColors.accent}40`
+              boxShadow: `0 8px 24px ${foundryColors.accent}40`,
+              borderRadius: '6px'
             }}
           >
-            <EuiFlexGroup alignItems="center" gutterSize="s">
-              <EuiFlexItem grow={false}>
-                <EuiIcon type="console" size="xl" style={{ color: foundryColors.accent }} />
-              </EuiFlexItem>
-              <EuiFlexItem>
-                <EuiTitle size="s">
-                  <h2 style={{ color: '#FFFFFF', margin: 0 }}>⚡ Generated ES|QL Query</h2>
-                </EuiTitle>
-                <EuiText size="xs" style={{ color: 'rgba(255, 255, 255, 0.7)', marginTop: '4px' }}>
-                  Production-grade query with aggregations, filtering, and intelligent field selection
-                </EuiText>
-              </EuiFlexItem>
-              <EuiFlexItem grow={false}>
-                <EuiBadge 
-                  color="hollow" 
-                  style={{ 
-                    background: foundryColors.accent, 
-                    color: '#FFF',
-                    fontSize: '12px',
-                    fontWeight: 600
-                  }}
-                >
-                  ES|QL
-                </EuiBadge>
-              </EuiFlexItem>
-            </EuiFlexGroup>
-            <EuiSpacer size="m" />
-            <EuiCodeBlock
-              language="esql"
-              fontSize="m"
-              paddingSize="m"
-              isCopyable
-              transparentBackground
-              style={{ 
-                background: '#000000', 
-                color: '#00BFB3',
-                border: '1px solid rgba(240, 78, 152, 0.3)',
-                fontFamily: 'Monaco, Consolas, monospace',
-                lineHeight: '1.6'
-              }}
-            >
-              {esqlQuery}
-            </EuiCodeBlock>
-            <EuiSpacer size="s" />
-            <EuiFlexGroup gutterSize="xs" wrap>
-              <EuiFlexItem grow={false}>
-                <EuiBadge color="hollow" iconType="check" style={{ background: 'rgba(0, 191, 179, 0.2)', color: '#00BFB3' }}>
-                  Aggregations
-                </EuiBadge>
-              </EuiFlexItem>
-              <EuiFlexItem grow={false}>
-                <EuiBadge color="hollow" iconType="check" style={{ background: 'rgba(0, 191, 179, 0.2)', color: '#00BFB3' }}>
-                  Date Filtering
-                </EuiBadge>
-              </EuiFlexItem>
-              <EuiFlexItem grow={false}>
-                <EuiBadge color="hollow" iconType="check" style={{ background: 'rgba(0, 191, 179, 0.2)', color: '#00BFB3' }}>
-                  Smart Field Selection
-                </EuiBadge>
-              </EuiFlexItem>
-            </EuiFlexGroup>
-          </EuiPanel>
+            <div style={{ padding: '12px' }}>
+              <EuiText size="xs" style={{ color: 'rgba(255, 255, 255, 0.7)', marginBottom: '12px' }}>
+                Production-grade query with aggregations, filtering, and intelligent field selection
+              </EuiText>
+              <EuiCodeBlock
+                language="esql"
+                fontSize="m"
+                paddingSize="m"
+                isCopyable
+                transparentBackground
+                style={{ 
+                  background: '#000000', 
+                  color: '#00BFB3',
+                  border: '1px solid rgba(240, 78, 152, 0.3)',
+                  fontFamily: 'Monaco, Consolas, monospace',
+                  lineHeight: '1.6'
+                }}
+              >
+                {esqlQuery}
+              </EuiCodeBlock>
+              <EuiSpacer size="s" />
+              <EuiFlexGroup gutterSize="xs" wrap>
+                <EuiFlexItem grow={false}>
+                  <EuiBadge color="hollow" iconType="check" style={{ background: 'rgba(0, 191, 179, 0.2)', color: '#00BFB3' }}>
+                    Aggregations
+                  </EuiBadge>
+                </EuiFlexItem>
+                <EuiFlexItem grow={false}>
+                  <EuiBadge color="hollow" iconType="check" style={{ background: 'rgba(0, 191, 179, 0.2)', color: '#00BFB3' }}>
+                    Date Filtering
+                  </EuiBadge>
+                </EuiFlexItem>
+                <EuiFlexItem grow={false}>
+                  <EuiBadge color="hollow" iconType="check" style={{ background: 'rgba(0, 191, 179, 0.2)', color: '#00BFB3' }}>
+                    Smart Field Selection
+                  </EuiBadge>
+                </EuiFlexItem>
+              </EuiFlexGroup>
+            </div>
+          </EuiAccordion>
           <EuiSpacer size="s" />
         </>
       )}
@@ -584,26 +592,36 @@ const WorkflowProgress: React.FC = () => {
 
       <EuiSpacer size="s" />
 
-      {/* API Activity Log */}
+      {/* API Activity Log - Collapsible */}
       {apiLogs.length > 0 && (
         <>
-          <EuiPanel paddingSize="s" style={{ background: '#FFF9E8', border: '1px solid #FEC514' }}>
-            <EuiFlexGroup alignItems="center" gutterSize="xs">
-              <EuiFlexItem grow={false}>
-                <EuiIcon type="bolt" size="m" style={{ color: '#FEC514' }} />
-              </EuiFlexItem>
-              <EuiFlexItem>
-                <EuiTitle size="xs">
-                  <h3 style={{ color: '#000', margin: 0 }}>API Activity Log</h3>
-                </EuiTitle>
-              </EuiFlexItem>
-              <EuiFlexItem grow={false}>
-                <EuiHealth color="success" style={{ fontSize: '11px' }}>
-                  Live
-                </EuiHealth>
-              </EuiFlexItem>
-            </EuiFlexGroup>
-            <EuiSpacer size="xs" />
+          <EuiAccordion
+            id="api-logs-accordion"
+            initialIsOpen={false}
+            buttonContent={
+              <EuiFlexGroup alignItems="center" gutterSize="xs">
+                <EuiFlexItem grow={false}>
+                  <EuiIcon type="bolt" size="m" style={{ color: '#FEC514' }} />
+                </EuiFlexItem>
+                <EuiFlexItem>
+                  <EuiTitle size="xs">
+                    <h3 style={{ margin: 0 }}>API Activity Log</h3>
+                  </EuiTitle>
+                </EuiFlexItem>
+                <EuiFlexItem grow={false}>
+                  <EuiHealth color="success" style={{ fontSize: '11px' }}>
+                    Live
+                  </EuiHealth>
+                </EuiFlexItem>
+              </EuiFlexGroup>
+            }
+            paddingSize="s"
+            style={{
+              background: '#FFF9E8',
+              border: '1px solid #FEC514',
+              borderRadius: '6px'
+            }}
+          >
             <div style={{ 
               background: '#FFFFFF', 
               padding: '8px', 
@@ -612,7 +630,8 @@ const WorkflowProgress: React.FC = () => {
               overflowY: 'auto',
               fontFamily: 'monospace',
               fontSize: '11px',
-              border: '1px solid #D3DAE6'
+              border: '1px solid #D3DAE6',
+              margin: '8px'
             }}>
               {apiLogs.map((log, idx) => (
                 <div key={idx} style={{ marginBottom: '2px', color: '#343741' }}>
@@ -620,41 +639,52 @@ const WorkflowProgress: React.FC = () => {
                 </div>
               ))}
             </div>
-          </EuiPanel>
+          </EuiAccordion>
           <EuiSpacer size="s" />
         </>
       )}
 
-      {/* ES|QL Code Preview - Compact */}
-      <EuiPanel paddingSize="s" style={{ background: '#1D1E24' }}>
-        <EuiFlexGroup alignItems="center" gutterSize="xs">
-          <EuiFlexItem grow={false}>
-            <EuiIcon type="console" size="m" style={{ color: foundryColors.accent }} />
-          </EuiFlexItem>
-          <EuiFlexItem>
-            <EuiTitle size="xs">
-              <h3 style={{ color: '#FFFFFF', margin: 0 }}>ES|QL Execution Log</h3>
-            </EuiTitle>
-          </EuiFlexItem>
-          <EuiFlexItem grow={false}>
-            <EuiHealth color="success" style={{ color: '#FFFFFF' }}>
-              Live
-            </EuiHealth>
-          </EuiFlexItem>
-        </EuiFlexGroup>
-        <EuiSpacer size="xs" />
-        <EuiCodeBlock
-          language="esql"
-          fontSize="s"
-          paddingSize="s"
-          isCopyable
-          overflowHeight={200}
-          transparentBackground
-          style={{ background: '#000000', color: '#00BFB3' }}
-        >
-          {allLogs || '// Waiting for workflow...\n// ES|QL queries will appear here'}
-        </EuiCodeBlock>
-      </EuiPanel>
+      {/* ES|QL Execution Log - Collapsible */}
+      <EuiAccordion
+        id="esql-logs-accordion"
+        initialIsOpen={false}
+        buttonContent={
+          <EuiFlexGroup alignItems="center" gutterSize="xs">
+            <EuiFlexItem grow={false}>
+              <EuiIcon type="console" size="m" style={{ color: foundryColors.accent }} />
+            </EuiFlexItem>
+            <EuiFlexItem>
+              <EuiTitle size="xs">
+                <h3 style={{ margin: 0 }}>ES|QL Execution Log</h3>
+              </EuiTitle>
+            </EuiFlexItem>
+            <EuiFlexItem grow={false}>
+              <EuiHealth color="success">
+                Live
+              </EuiHealth>
+            </EuiFlexItem>
+          </EuiFlexGroup>
+        }
+        paddingSize="s"
+        style={{
+          background: '#1D1E24',
+          borderRadius: '6px'
+        }}
+      >
+        <div style={{ padding: '8px' }}>
+          <EuiCodeBlock
+            language="esql"
+            fontSize="s"
+            paddingSize="s"
+            isCopyable
+            overflowHeight={200}
+            transparentBackground
+            style={{ background: '#000000', color: '#00BFB3' }}
+          >
+            {allLogs || '// Waiting for workflow...\n// ES|QL queries will appear here'}
+          </EuiCodeBlock>
+        </div>
+      </EuiAccordion>
     </div>
   );
 };
