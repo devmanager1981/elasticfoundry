@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
   EuiFlexGroup,
   EuiFlexItem,
@@ -29,12 +29,13 @@ interface Agent {
 
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [agents, setAgents] = useState<Agent[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     loadAgents();
-  }, []);
+  }, [location]); // Reload agents whenever location changes
 
   const loadAgents = async () => {
     setLoading(true);
