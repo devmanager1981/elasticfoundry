@@ -171,6 +171,13 @@ const WorkflowProgress: React.FC = () => {
   const completedPhases = workflow.phases.filter(p => p.status === 'completed').length;
   const totalPhases = workflow.phases.length;
   const progressPercent = totalPhases > 0 ? (completedPhases / totalPhases) * 100 : 0;
+  
+  // Find current phase index (first non-completed phase)
+  const currentPhaseIndex = workflow.phases.findIndex(p => p.status !== 'completed');
+  const visiblePhaseCount = currentPhaseIndex === -1 ? totalPhases : currentPhaseIndex + 1;
+  
+  // Only show completed phases + current phase (hide future phases)
+  const visiblePhases = workflow.phases.slice(0, visiblePhaseCount);
 
   const getStepStatus = (phaseStatus: string): 'complete' | 'loading' | 'danger' | 'incomplete' => {
     switch (phaseStatus) {
@@ -359,17 +366,26 @@ const WorkflowProgress: React.FC = () => {
         </>
       )}
 
-      {/* Horizontal Phase Cards */}
+      {/* Horizontal Phase Cards - Sequential Reveal */}
       <EuiFlexGroup gutterSize="xs" wrap={false} style={{ overflowX: 'auto' }}>
-        {workflow.phases.map((phase, idx) => {
+        {visiblePhases.map((phase, idx) => {
           const phaseColor = 
             phase.status === 'completed' ? foundryColors.success :
             phase.status === 'in_progress' ? foundryColors.accent :
             phase.status === 'failed' ? foundryColors.danger :
             foundryColors.subdued;
           
+          const isCurrentPhase = phase.status === 'in_progress';
+          
           return (
-            <EuiFlexItem key={idx} style={{ minWidth: '180px', maxWidth: '220px' }}>
+            <EuiFlexItem 
+              key={idx} 
+              style={{ 
+                minWidth: '180px', 
+                maxWidth: '220px',
+                animation: 'fadeInSlide 0.5s ease-out',
+              }}
+            >
               <EuiPanel
                 paddingSize="s"
                 style={{
@@ -380,20 +396,25 @@ const WorkflowProgress: React.FC = () => {
                     ? `linear-gradient(135deg, rgba(240, 78, 152, 0.1) 0%, rgba(255, 255, 255, 1) 100%)`
                     : '#FFFFFF',
                   height: '100%',
+                  boxShadow: isCurrentPhase ? `0 0 20px ${phaseColor}` : 'none',
+                  transition: 'all 0.3s ease',
                 }}
               >
                 <EuiFlexGroup direction="column" gutterSize="xs" alignItems="center">
                   <EuiFlexItem grow={false}>
-                    <EuiIcon
-                      type={
-                        phase.status === 'completed' ? 'checkInCircleFilled' :
-                        phase.status === 'in_progress' ? 'clock' :
-                        phase.status === 'failed' ? 'crossInACircleFilled' :
-                        'dot'
-                      }
-                      size="l"
-                      color={phaseColor}
-                    />
+                    {isCurrentPhase ? (
+                      <EuiLoadingSpinner size="l" style={{ color: phaseColor }} />
+                    ) : (
+                      <EuiIcon
+                        type={
+                          phase.status === 'completed' ? 'checkInCircleFilled' :
+                          phase.status === 'failed' ? 'crossInACircleFilled' :
+                          'dot'
+                        }
+                        size="l"
+                        color={phaseColor}
+                      />
+                    )}
                   </EuiFlexItem>
                   <EuiFlexItem grow={false}>
                     <EuiTitle size="xxs">
@@ -424,6 +445,20 @@ const WorkflowProgress: React.FC = () => {
           );
         })}
       </EuiFlexGroup>
+
+      {/* Add CSS animation */}
+      <style>{`
+        @keyframes fadeInSlide {
+          from {
+            opacity: 0;
+            transform: translateX(-20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+      `}</style>
 
       <EuiSpacer size="s" />
 
