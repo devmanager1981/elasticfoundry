@@ -230,43 +230,6 @@ const WorkflowProgress: React.FC = () => {
 
   return (
     <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '8px' }}>
-      {/* Compact Header */}
-      <EuiFlexGroup gutterSize="s" alignItems="center" style={{ 
-        background: `linear-gradient(135deg, ${foundryColors.primary} 0%, ${foundryColors.accent} 100%)`,
-        padding: '12px 16px',
-        borderRadius: '6px',
-        marginBottom: '12px'
-      }}>
-        <EuiFlexItem>
-          <EuiTitle size="s">
-            <h1 style={{ color: '#FFFFFF', margin: 0 }}>🔧 Agent Foundry</h1>
-          </EuiTitle>
-        </EuiFlexItem>
-        <EuiFlexItem grow={false}>
-          <EuiFlexGroup gutterSize="xs" alignItems="center">
-            <EuiFlexItem grow={false}>
-              <EuiBadge color="hollow" style={{ background: 'rgba(255,255,255,0.2)', color: '#FFF' }}>
-                {completedPhases}/{totalPhases} Phases
-              </EuiBadge>
-            </EuiFlexItem>
-            <EuiFlexItem grow={false}>
-              <EuiBadge color="hollow" style={{ background: 'rgba(255,255,255,0.2)', color: '#FFF' }}>
-                {Math.round(progressPercent)}%
-              </EuiBadge>
-            </EuiFlexItem>
-            <EuiFlexItem grow={false}>
-              <EuiButton
-                onClick={() => navigate('/')}
-                size="s"
-                color="text"
-                style={{ background: 'rgba(255, 255, 255, 0.2)', color: '#FFFFFF', minWidth: 'auto' }}
-              >
-                ← Back
-              </EuiButton>
-            </EuiFlexItem>
-          </EuiFlexGroup>
-        </EuiFlexItem>
-      </EuiFlexGroup>
 
       {/* Configuration Summary */}
       {config && (
@@ -411,14 +374,15 @@ const WorkflowProgress: React.FC = () => {
           <EuiAccordion
             id="esql-hero-accordion"
             initialIsOpen={true}
+            arrowDisplay="right"
             buttonContent={
-              <EuiFlexGroup alignItems="center" gutterSize="s">
+              <EuiFlexGroup alignItems="center" gutterSize="s" responsive={false}>
                 <EuiFlexItem grow={false}>
                   <EuiIcon type="console" size="l" style={{ color: foundryColors.accent }} />
                 </EuiFlexItem>
                 <EuiFlexItem>
                   <EuiTitle size="xs">
-                    <h3 style={{ margin: 0 }}>⚡ Generated ES|QL Query</h3>
+                    <h3 style={{ margin: 0, color: '#FFFFFF' }}>⚡ Generated ES|QL Query</h3>
                   </EuiTitle>
                 </EuiFlexItem>
                 <EuiFlexItem grow={false}>
@@ -598,8 +562,9 @@ const WorkflowProgress: React.FC = () => {
           <EuiAccordion
             id="api-logs-accordion"
             initialIsOpen={false}
+            arrowDisplay="right"
             buttonContent={
-              <EuiFlexGroup alignItems="center" gutterSize="xs">
+              <EuiFlexGroup alignItems="center" gutterSize="xs" responsive={false}>
                 <EuiFlexItem grow={false}>
                   <EuiIcon type="bolt" size="m" style={{ color: '#FEC514' }} />
                 </EuiFlexItem>
@@ -648,8 +613,9 @@ const WorkflowProgress: React.FC = () => {
       <EuiAccordion
         id="esql-logs-accordion"
         initialIsOpen={false}
+        arrowDisplay="right"
         buttonContent={
-          <EuiFlexGroup alignItems="center" gutterSize="xs">
+          <EuiFlexGroup alignItems="center" gutterSize="xs" responsive={false}>
             <EuiFlexItem grow={false}>
               <EuiIcon type="console" size="m" style={{ color: foundryColors.accent }} />
             </EuiFlexItem>
