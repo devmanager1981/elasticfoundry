@@ -1,0 +1,11 @@
+platform.core.searchA powerful tool for searching and analyzing data within your Elasticsearch cluster.	
+	platform.core.get_document_by_idRetrieve the full content (source) of an Elasticsearch document based on its ID and index name.	
+	platform.core.execute_esqlExecute an ES|QL query and return the results in a tabular format.	
+	platform.core.generate_esqlGenerate an ES|QL query from a natural language query.	
+	platform.core.get_index_mappingRetrieve mappings for the specified index or indices.	
+	platform.core.list_indicesList the indices, aliases and datastreams from the Elasticsearch cluster.	
+	platform.core.index_explorerList relevant indices, aliases and datastreams based on a natural language query.	
+	platform.core.product_documentationSearch and retrieve documentation about Elastic products (Kibana, Elasticsearch, Elastic Security, Elastic Observability).	
+	platform.core.integration_knowledgeSearch and retrieve knowledge from Fleet-installed integrations. This includes information on how to configure and use integrations for data ingestion into Elasticsearch.	integrationknowledge-basefleet
+	platform.core.casesRetrieves cases from Elastic Security, Observability, or Stack Management. Supports three operation modes:
+	platform.core.get_workflow_execution_statusRetrieve the status of a workflow execution.

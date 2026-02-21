@@ -46,15 +46,19 @@ class IngestManager:
                 }
             }
         
-        # 3. Create index with mappings
-        if not self.client.indices.exists(index=index_name):
-            self.client.indices.create(
-                index=index_name, 
-                mappings=mappings,
-                settings={"index.default_pipeline": "foundry-clean-pipeline"}
-            )
-            return f"Infrastructure for {index_name} is ready."
-        return f"Index {index_name} already exists."
+        # 3. Create index with mappings (delete existing if present)
+        if self.client.indices.exists(index=index_name):
+            # Delete existing index to ensure clean setup with correct mappings
+            self.client.indices.delete(index=index_name)
+            print(f"Deleted existing index '{index_name}' for clean setup")
+        
+        # Create fresh index
+        self.client.indices.create(
+            index=index_name, 
+            mappings=mappings,
+            settings={"index.default_pipeline": "foundry-clean-pipeline"}
+        )
+        return f"Infrastructure for {index_name} is ready."
 
     def calculate_field_confidence(self, field_name: str, sample_values: List) -> float:
         """
@@ -156,6 +160,17 @@ class IngestManager:
             elif isinstance(first_value, float):
                 field_type = "double"
                 confidence = 1.0
+            elif isinstance(first_value, dict):
+                # Nested object - use 'object' type (Elasticsearch will handle nested structure)
+                field_type = "object"
+                confidence = 1.0
+            elif isinstance(first_value, list):
+                # Array field - check if it's array of objects or primitives
+                if first_value and isinstance(first_value[0], dict):
+                    field_type = "nested"  # Array of objects
+                else:
+                    field_type = "keyword"  # Array of primitives
+                confidence = 1.0
             elif isinstance(first_value, str):
                 # Calculate confidence for semantic_text
                 confidence = self.calculate_field_confidence(field_name, sample_values)
@@ -200,6 +215,8 @@ class IngestManager:
             # Bulk index the data
             from elasticsearch.helpers import bulk
             
+            print(f"Uploading {len(data)} documents to index '{index_name}'")
+            
             actions = [
                 {
                     "_index": index_name,
@@ -210,12 +227,18 @@ class IngestManager:
             
             success, failed = bulk(self.client, actions, raise_on_error=False)
             
+            print(f"Upload result: {success} succeeded, {len(failed) if failed else 0} failed")
+            
             if failed:
+                print(f"Failed documents: {failed[:5]}")  # Print first 5 failures
                 return f"Ingestion completed with errors: {success} succeeded, {len(failed)} failed"
             
             return f"Successfully ingested {success} documents into {index_name}"
             
         except Exception as e:
+            print(f"Upload exception: {str(e)}")
+            import traceback
+            traceback.print_exc()
             return f"Ingestion failed: {str(e)}"
     
     def parse_csv(self, file_path: str) -> List[Dict]:

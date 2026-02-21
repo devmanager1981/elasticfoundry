@@ -35,20 +35,151 @@ class SkillGenerator:
         except Exception as e:
             return False, f"Connection Error: {str(e)}"
         
-    def register_search_tool(self, index_name):
-        """Phase 2: Registers a Knowledge Base search tool using correct Elastic Agent Builder API schema."""
+    def build_template_query(self, index_name: str, template_type: str, schema: Optional[Dict] = None) -> str:
+        """
+        Builds production-grade ES|QL query based on template type and schema.
+        Adapts query based on available fields for optimal performance.
+        
+        Args:
+            index_name: Elasticsearch index name
+            template_type: Agent template (Analyzer, Cleaner, Summarizer, Compliance)
+            schema: Optional schema analysis from IngestManager
+            
+        Returns:
+            Production-grade ES|QL query string
+        """
+        # Detect field types from schema if available
+        semantic_fields = []
+        text_fields = []
+        date_fields = []
+        numeric_fields = []
+        
+        if schema:
+            for field_name, field_info in schema.items():
+                field_type = field_info.get('detected_type', field_info.get('type', 'keyword'))
+                
+                if field_type == 'semantic_text':
+                    semantic_fields.append(field_name)
+                elif field_type in ['text', 'keyword']:
+                    text_fields.append(field_name)
+                elif field_type == 'date':
+                    date_fields.append(field_name)
+                elif field_type in ['long', 'integer', 'double', 'float']:
+                    numeric_fields.append(field_name)
+        
+        # Build query based on template type
+        if template_type == 'Analyzer':
+            # Analytics-focused: aggregations, stats, trends
+            query = f"FROM {index_name}\n"
+            
+            # Filter recent data if date field exists
+            if date_fields:
+                query += f"| WHERE {date_fields[0]} >= NOW() - 30 days\n"
+            
+            # Add aggregations if numeric fields exist
+            if numeric_fields:
+                agg_field = numeric_fields[0]
+                query += f"| STATS count=COUNT(*), avg_{agg_field}=AVG({agg_field}), max_{agg_field}=MAX({agg_field})\n"
+            else:
+                query += "| STATS count=COUNT(*)\n"
+            
+            # Sort by date if available
+            if date_fields:
+                query += f"| EVAL date_bucket = DATE_TRUNC(1 day, {date_fields[0]})\n"
+            
+            query += "| LIMIT 1000"
+            
+        elif template_type == 'Cleaner':
+            # Data quality: find nulls, duplicates, anomalies
+            query = f"FROM {index_name}\n"
+            
+            # Select relevant fields for quality checks
+            keep_fields = ['_id'] + text_fields[:5] + date_fields[:1]
+            if keep_fields:
+                query += f"| KEEP {', '.join(keep_fields)}\n"
+            
+            # Sort by date if available
+            if date_fields:
+                query += f"| SORT {date_fields[0]} DESC\n"
+            
+            query += "| LIMIT 500"
+            
+        elif template_type == 'Summarizer':
+            # Content-focused: semantic search, recent docs
+            keep_fields = semantic_fields[:2] + text_fields[:3] + date_fields[:1]
+            
+            query = f"FROM {index_name}\n"
+            
+            if keep_fields:
+                query += f"| KEEP {', '.join(keep_fields)}\n"
+            
+            # Sort by date for most recent content
+            if date_fields:
+                query += f"| SORT {date_fields[0]} DESC\n"
+            
+            query += "| LIMIT 50"
+            
+        elif template_type == 'Compliance':
+            # Risk-focused: violations, high-risk items
+            query = f"FROM {index_name}\n"
+            
+            # Filter last 90 days for compliance monitoring
+            if date_fields:
+                query += f"| WHERE {date_fields[0]} >= NOW() - 90 days\n"
+            
+            # Keep relevant fields
+            keep_fields = text_fields[:5] + date_fields[:1]
+            if keep_fields:
+                query += f"| KEEP {', '.join(keep_fields)}\n"
+            
+            # Sort by date
+            if date_fields:
+                query += f"| SORT {date_fields[0]} DESC\n"
+            
+            query += "| LIMIT 200"
+            
+        else:
+            # Default fallback query
+            query = f"FROM {index_name}\n"
+            if date_fields:
+                query += f"| SORT {date_fields[0]} DESC\n"
+            query += "| LIMIT 100"
+        
+        return query
+    
+    def register_search_tool(self, index_name: str, template_type: str = 'Analyzer', schema: Optional[Dict] = None) -> str:
+        """
+        Phase 2: Registers a Knowledge Base search tool with production-grade ES|QL query.
+        Now uses template-based query builder for optimized queries.
+        
+        Args:
+            index_name: Elasticsearch index name
+            template_type: Agent template type for query optimization
+            schema: Optional schema analysis for smart field selection
+        """
         safe_id = f"search_{index_name.replace('-', '_')}"
         url = f"{self.kibana_url}/api/agent_builder/tools"
 
-        # Correct schema based on official Elastic documentation
-        # Tools API does NOT have a 'name' field - only id, type, description, tags, and configuration
+        # Build production-grade query based on template
+        esql_query = self.build_template_query(index_name, template_type, schema)
+        
+        # Enhanced description based on template
+        descriptions = {
+            'Analyzer': f"Analyzes data in {index_name} with aggregations and statistical insights using ES|QL",
+            'Cleaner': f"Identifies data quality issues and anomalies in {index_name} using ES|QL",
+            'Summarizer': f"Retrieves and summarizes recent content from {index_name} using ES|QL",
+            'Compliance': f"Monitors compliance violations and risk indicators in {index_name} using ES|QL",
+        }
+        
+        description = descriptions.get(template_type, f"Search and analyze data in {index_name} using ES|QL queries")
+
         request_body = {
             "id": safe_id,
-            "type": "esql",  # Using ES|QL type for flexible querying
-            "description": f"Search and analyze data in the {index_name} index using ES|QL queries",
-            "tags": ["foundry-generated", "search", index_name],
+            "type": "esql",
+            "description": description,
+            "tags": ["foundry-generated", "search", index_name, template_type.lower()],
             "configuration": {
-                "query": f"FROM {index_name} | LIMIT 100",
+                "query": esql_query,
                 "params": {}
             }
         }

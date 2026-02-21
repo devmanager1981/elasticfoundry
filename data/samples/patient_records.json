@@ -1,0 +1,119 @@
+[
+  {
+    "patient_id": "PT001",
+    "age": 45,
+    "gender": "M",
+    "chief_complaint": "Chest pain and shortness of breath",
+    "symptoms": ["chest pain", "dyspnea", "fatigue", "dizziness"],
+    "vitals": {
+      "blood_pressure": "150/95",
+      "heart_rate": 95,
+      "temperature": 98.6,
+      "respiratory_rate": 22
+    },
+    "lab_results": {
+      "troponin": 0.8,
+      "cholesterol": 240,
+      "glucose": 110
+    },
+    "medical_history": ["hypertension", "hyperlipidemia"],
+    "medications": ["lisinopril", "atorvastatin"],
+    "visit_date": "2024-01-15T10:00:00Z",
+    "provider": "Dr. Smith",
+    "diagnosis": "Suspected angina",
+    "notes": "Patient presents with classic angina symptoms. ECG shows ST depression. Recommend cardiac catheterization."
+  },
+  {
+    "patient_id": "PT002",
+    "age": 32,
+    "gender": "F",
+    "chief_complaint": "Severe headache and visual disturbances",
+    "symptoms": ["headache", "photophobia", "nausea", "aura"],
+    "vitals": {
+      "blood_pressure": "120/80",
+      "heart_rate": 75,
+      "temperature": 98.4,
+      "respiratory_rate": 16
+    },
+    "lab_results": {
+      "cbc": "normal",
+      "metabolic_panel": "normal"
+    },
+    "medical_history": ["migraine"],
+    "medications": ["sumatriptan"],
+    "visit_date": "2024-01-15T14:30:00Z",
+    "provider": "Dr. Johnson",
+    "diagnosis": "Migraine with aura",
+    "notes": "Typical migraine presentation. Prescribed abortive therapy and advised rest."
+  },
+  {
+    "patient_id": "PT003",
+    "age": 68,
+    "gender": "M",
+    "chief_complaint": "Persistent cough and fever",
+    "symptoms": ["cough", "fever", "chills", "productive sputum"],
+    "vitals": {
+      "blood_pressure": "140/85",
+      "heart_rate": 88,
+      "temperature": 101.2,
+      "respiratory_rate": 24
+    },
+    "lab_results": {
+      "wbc": 15000,
+      "chest_xray": "right lower lobe infiltrate"
+    },
+    "medical_history": ["COPD", "diabetes"],
+    "medications": ["metformin", "albuterol"],
+    "visit_date": "2024-01-16T09:00:00Z",
+    "provider": "Dr. Williams",
+    "diagnosis": "Community-acquired pneumonia",
+    "notes": "Chest X-ray confirms pneumonia. Started on antibiotics. Monitor for respiratory distress."
+  },
+  {
+    "patient_id": "PT004",
+    "age": 28,
+    "gender": "F",
+    "chief_complaint": "Abdominal pain and nausea",
+    "symptoms": ["abdominal pain", "nausea", "vomiting", "fever"],
+    "vitals": {
+      "blood_pressure": "110/70",
+      "heart_rate": 92,
+      "temperature": 100.8,
+      "respiratory_rate": 18
+    },
+    "lab_results": {
+      "wbc": 12000,
+      "ultrasound": "inflamed appendix"
+    },
+    "medical_history": [],
+    "medications": [],
+    "visit_date": "2024-01-16T16:00:00Z",
+    "provider": "Dr. Brown",
+    "diagnosis": "Acute appendicitis",
+    "notes": "Surgical consultation obtained. Patient scheduled for emergency appendectomy."
+  },
+  {
+    "patient_id": "PT005",
+    "age": 55,
+    "gender": "F",
+    "chief_complaint": "Joint pain and stiffness",
+    "symptoms": ["joint pain", "morning stiffness", "swelling", "fatigue"],
+    "vitals": {
+      "blood_pressure": "130/82",
+      "heart_rate": 72,
+      "temperature": 98.6,
+      "respiratory_rate": 16
+    },
+    "lab_results": {
+      "rheumatoid_factor": "positive",
+      "esr": 45,
+      "crp": 12
+    },
+    "medical_history": [],
+    "medications": [],
+    "visit_date": "2024-01-17T11:00:00Z",
+    "provider": "Dr. Davis",
+    "diagnosis": "Rheumatoid arthritis",
+    "notes": "Positive RF and elevated inflammatory markers. Started on methotrexate. Rheumatology referral."
+  }
+]

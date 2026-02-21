@@ -1,0 +1,11 @@
+transaction_id,amount,merchant,category,location,timestamp,user_id,status
+TXN001,1250.50,Amazon,retail,New York,2024-01-15T10:30:00Z,USER123,completed
+TXN002,45.99,Starbucks,food,San Francisco,2024-01-15T11:45:00Z,USER456,completed
+TXN003,8500.00,Tesla,automotive,Los Angeles,2024-01-15T14:20:00Z,USER789,completed
+TXN004,25.00,Netflix,entertainment,Chicago,2024-01-15T16:00:00Z,USER123,completed
+TXN005,15000.00,Unknown Merchant,other,Moscow,2024-01-15T18:30:00Z,USER456,flagged
+TXN006,350.75,Whole Foods,grocery,Seattle,2024-01-16T09:15:00Z,USER789,completed
+TXN007,99.99,Apple Store,electronics,Boston,2024-01-16T12:00:00Z,USER123,completed
+TXN008,5000.00,Wire Transfer,transfer,Unknown,2024-01-16T15:45:00Z,USER456,pending
+TXN009,75.50,Shell Gas,fuel,Miami,2024-01-16T17:30:00Z,USER789,completed
+TXN010,12000.00,Luxury Watches,retail,Dubai,2024-01-16T20:00:00Z,USER123,flagged

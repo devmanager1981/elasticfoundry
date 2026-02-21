@@ -1,0 +1,57 @@
+[
+  {
+    "article_id": "ART001",
+    "title": "Tech Stocks Rally on Strong Earnings",
+    "content": "Major technology companies reported better-than-expected earnings, driving the NASDAQ to new highs. Apple, Microsoft, and Google all beat analyst expectations.",
+    "ticker": "AAPL",
+    "sentiment": "positive",
+    "sentiment_score": 0.85,
+    "published_date": "2024-01-15T08:00:00Z",
+    "source": "Financial Times",
+    "category": "technology"
+  },
+  {
+    "article_id": "ART002",
+    "title": "Federal Reserve Signals Rate Cuts",
+    "content": "The Federal Reserve indicated potential interest rate cuts in the coming months, citing cooling inflation and economic stability concerns.",
+    "ticker": "SPY",
+    "sentiment": "neutral",
+    "sentiment_score": 0.50,
+    "published_date": "2024-01-15T10:30:00Z",
+    "source": "Bloomberg",
+    "category": "monetary_policy"
+  },
+  {
+    "article_id": "ART003",
+    "title": "Oil Prices Surge on Supply Concerns",
+    "content": "Crude oil prices jumped 5% following reports of production cuts by major OPEC members, raising concerns about energy costs.",
+    "ticker": "USO",
+    "sentiment": "negative",
+    "sentiment_score": 0.30,
+    "published_date": "2024-01-15T12:00:00Z",
+    "source": "Reuters",
+    "category": "energy"
+  },
+  {
+    "article_id": "ART004",
+    "title": "Banking Sector Shows Resilience",
+    "content": "Major banks reported strong Q4 results with improved loan quality and robust trading revenues, signaling sector strength.",
+    "ticker": "JPM",
+    "sentiment": "positive",
+    "sentiment_score": 0.75,
+    "published_date": "2024-01-16T09:00:00Z",
+    "source": "Wall Street Journal",
+    "category": "banking"
+  },
+  {
+    "article_id": "ART005",
+    "title": "Cryptocurrency Market Volatility Continues",
+    "content": "Bitcoin and Ethereum experienced significant price swings as regulatory uncertainty and institutional adoption debates continue.",
+    "ticker": "BTC",
+    "sentiment": "neutral",
+    "sentiment_score": 0.45,
+    "published_date": "2024-01-16T14:30:00Z",
+    "source": "CoinDesk",
+    "category": "cryptocurrency"
+  }
+]

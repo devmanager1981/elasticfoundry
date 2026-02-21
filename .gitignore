@@ -1,5 +1,7 @@
 # Credentials and Secrets
 .env
+*.key
+*.pem
 config.yaml
 
 # Python environment
@@ -9,10 +11,58 @@ __pycache__/
 venv/
 .venv/
 env/
+.pytest_cache/
+.hypothesis/
+
+# Node modules
+node_modules/
+ui/node_modules/
+package-lock.json
+yarn.lock
+yarn-error.log
+npm-debug.log*
+.npm/
 
 # IDE settings
 .vscode/
+.idea/
+*.swp
+*.swo
 
-# Data and logs
-data/raw/
+# Build outputs
+ui/build/
+dist/
+*.egg-info/
+
+# Logs
 *.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+outputr12.txt
+r1
+r12.py
+
+# Test data (keep samples)
+data/raw/
+
+# Documentation drafts (keep final versions)
+feed1.txt
+feed2.txt
+uifeedback.txt
+uifeed3.txt
+hackathonrules.txt
+ideadetails.txt
+admin.html
+*_SUMMARY.md
+*_UPDATE.md
+BEFORE_AFTER_UI.md
+STATUS_AND_FIXES.md
+AGENT_TESTING_ISSUE.md
+DEPLOYMENT_CHECKLIST.md
