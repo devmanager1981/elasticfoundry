@@ -21,7 +21,6 @@ import {
   EuiSteps,
 } from '@elastic/eui';
 import { uploadDataset, detectSchema } from '../api/datasets';
-import { createWorkflow } from '../api/workflows';
 import { foundryColors } from '../theme';
 
 interface Template {
@@ -298,23 +297,15 @@ const CreateAgent: React.FC = () => {
     
     setCreating(true);
     
-    try {
-      const config = {
-        index_name: indexName,
-        template_type: selectedTemplate,
-        domain: domain || indexName,
-        agent_name: agentName,
-      };
-      
-      const result = await createWorkflow(config);
-      
-      // Navigate to workflow progress
-      navigate(`/workflow/${result.workflow_id}`);
-      
-    } catch (error) {
-      console.error('Failed to create workflow:', error);
-      setCreating(false);
-    }
+    const config = {
+      index_name: indexName,
+      template_type: selectedTemplate,
+      domain: domain || indexName,
+      agent_name: agentName,
+    };
+    
+    // Navigate immediately with config in state
+    navigate('/workflow/new', { state: { config } });
   };
 
   const schemaColumns = [
@@ -354,12 +345,12 @@ const CreateAgent: React.FC = () => {
       <EuiSteps
         steps={[
           {
-            title: 'Upload Dataset',
+            title: uploadComplete ? `Upload Dataset: ${indexName}` : 'Upload Dataset',
             status: uploadComplete ? 'complete' : currentStep === 0 ? 'current' : 'incomplete',
             children: <></>,
           },
           {
-            title: 'Choose Template',
+            title: selectedTemplate ? `Choose Template: ${selectedTemplate}` : 'Choose Template',
             status: selectedTemplate ? 'complete' : currentStep === 1 ? 'current' : 'incomplete',
             children: <></>,
           },

@@ -46,11 +46,19 @@ class IngestManager:
                 }
             }
         
-        # 3. Create index with mappings (delete existing if present)
+        # 3. Create index with mappings (only if it doesn't exist)
         if self.client.indices.exists(index=index_name):
-            # Delete existing index to ensure clean setup with correct mappings
-            self.client.indices.delete(index=index_name)
-            print(f"Deleted existing index '{index_name}' for clean setup")
+            # Index already exists - check if it has data
+            doc_count = self.client.count(index=index_name)["count"]
+            
+            if doc_count > 0:
+                # Preserve existing data - don't recreate
+                print(f"Index '{index_name}' already exists with {doc_count} documents - preserving data")
+                return f"Infrastructure for {index_name} is ready (preserved {doc_count} existing documents)."
+            else:
+                # Empty index - safe to recreate with correct mappings
+                self.client.indices.delete(index=index_name)
+                print(f"Deleted empty index '{index_name}' for clean setup")
         
         # Create fresh index
         self.client.indices.create(

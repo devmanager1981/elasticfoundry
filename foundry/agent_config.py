@@ -381,6 +381,16 @@ ERROR HANDLING:
         Now supports custom mission statements and multiple tools.
         Optionally includes essential Elastic platform tools for enhanced capabilities.
         """
+        # First check if agent already exists
+        check_url = f"{self.kibana_url}/api/agent_builder/agents/{agent_id}"
+        try:
+            check_response = requests.get(check_url, headers=self.headers)
+            if check_response.status_code == 200:
+                print(f"[Agent Creation] Agent '{agent_id}' already exists, reusing it")
+                return f"Agent '{agent_id}' already exists and will be reused."
+        except Exception as e:
+            print(f"[Agent Creation] Error checking if agent exists: {str(e)}")
+        
         url = f"{self.kibana_url}/api/agent_builder/agents"
         
         # Use provided mission or default
@@ -417,12 +427,18 @@ ERROR HANDLING:
             response = requests.post(url, headers=self.headers, json=payload)
             if response.status_code in [200, 201]:
                 return f"Agent '{agent_id}' created successfully!"
-            elif response.status_code == 409:
-                return f"Agent '{agent_id}' already exists."
+            elif response.status_code == 409 or (response.status_code == 400 and "already exists" in response.text):
+                # Agent already exists - this is OK, we can use it
+                print(f"[Agent Creation] Agent '{agent_id}' already exists (409/400)")
+                return f"Agent '{agent_id}' already exists and will be reused."
             else:
-                return f"Agent creation failed: {response.status_code} - {response.text}"
+                error_msg = f"Agent creation failed: {response.status_code} - {response.text}"
+                print(f"[Agent Creation] {error_msg}")
+                return error_msg
         except Exception as e:
-            return f"Error creating agent: {str(e)}"
+            error_msg = f"Error creating agent: {str(e)}"
+            print(f"[Agent Creation] {error_msg}")
+            return error_msg
 
     def send_message_to_agent(self, agent_id: str, message: str) -> Dict:
         """

@@ -308,7 +308,8 @@ class WorkflowOrchestrator:
             include_platform_tools=True  # Enable platform tools
         )
         
-        if "failed" in result.lower() and "already exists" not in result.lower():
+        # Check if it's an actual failure (not just "already exists")
+        if "failed" in result.lower() and "already exists" not in result.lower() and "will be reused" not in result.lower():
             raise Exception(result)
         
         phase.logs.append(f"  OK Agent '{agent_id}' created with {len(tool_ids) + 3} tools")

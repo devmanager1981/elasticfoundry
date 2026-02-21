@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import {
   EuiCodeBlock,
   EuiSpacer,
@@ -17,7 +17,7 @@ import {
   EuiIcon,
   EuiEmptyPrompt,
 } from '@elastic/eui';
-import { getWorkflowStatus } from '../api/workflows';
+import { getWorkflowStatus, createWorkflow } from '../api/workflows';
 import { foundryColors } from '../theme';
 
 interface Phase {
@@ -40,40 +40,103 @@ interface WorkflowStatus {
 const WorkflowProgress: React.FC = () => {
   const { workflowId } = useParams<{ workflowId: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const [workflow, setWorkflow] = useState<WorkflowStatus | null>(null);
   const [loading, setLoading] = useState(true);
+  const [actualWorkflowId, setActualWorkflowId] = useState<string | null>(null);
+  const [creatingWorkflow, setCreatingWorkflow] = useState(false);
+  const [config, setConfig] = useState<any>(null);
+  const [apiLogs, setApiLogs] = useState<string[]>([]);
+
+  const addApiLog = (message: string) => {
+    const timestamp = new Date().toLocaleTimeString();
+    setApiLogs(prev => [...prev, `[${timestamp}] ${message}`]);
+  };
 
   useEffect(() => {
-    if (!workflowId) return;
+    // If workflowId is 'new', create the workflow first
+    if (workflowId === 'new') {
+      const workflowConfig = (location.state as any)?.config;
+      if (!workflowConfig) {
+        navigate('/');
+        return;
+      }
+      
+      setConfig(workflowConfig);
+      setCreatingWorkflow(true);
+      
+      addApiLog('🚀 Initiating workflow creation...');
+      addApiLog(`📊 Index: ${workflowConfig.index_name}`);
+      addApiLog(`🎯 Template: ${workflowConfig.template_type}`);
+      addApiLog(`📡 Sending POST request to /api/workflows`);
+      
+      // Create workflow immediately
+      createWorkflow(workflowConfig)
+        .then(result => {
+          addApiLog(`✅ Workflow created successfully`);
+          addApiLog(`🆔 Workflow ID: ${result.workflow_id}`);
+          addApiLog(`🔄 Starting status polling...`);
+          console.log('Workflow created:', result.workflow_id);
+          setActualWorkflowId(result.workflow_id);
+          setCreatingWorkflow(false);
+          setLoading(false);
+        })
+        .catch(error => {
+          addApiLog(`❌ Failed to create workflow: ${error.message}`);
+          console.error('Failed to create workflow:', error);
+          setCreatingWorkflow(false);
+          setLoading(false);
+        });
+      
+      return;
+    }
     
-    // Poll for workflow status
+    setActualWorkflowId(workflowId || null);
+    setLoading(false);
+  }, [workflowId, location, navigate]);
+
+  useEffect(() => {
+    if (!actualWorkflowId || creatingWorkflow) return;
+    
+    // Fetch immediately first
+    addApiLog(`📡 Fetching workflow status: GET /api/workflows/${actualWorkflowId}`);
+    getWorkflowStatus(actualWorkflowId)
+      .then(status => {
+        addApiLog(`✅ Status received: ${status.status}`);
+        setWorkflow(status);
+      })
+      .catch(error => {
+        addApiLog(`❌ Failed to fetch status: ${error.message}`);
+        console.error('Failed to fetch workflow status:', error);
+      });
+    
+    // Then poll for workflow status
     const interval = setInterval(async () => {
       try {
-        const status = await getWorkflowStatus(workflowId);
+        const status = await getWorkflowStatus(actualWorkflowId);
         setWorkflow(status);
-        setLoading(false);
         
         // Stop polling if workflow is complete or failed
         if (status.status === 'completed' || status.status === 'failed') {
+          addApiLog(`🏁 Workflow ${status.status}`);
           clearInterval(interval);
         }
       } catch (error) {
         console.error('Failed to fetch workflow status:', error);
-        setLoading(false);
       }
-    }, 2000); // Poll every 2 seconds
+    }, 1000); // Poll every 1 second for more responsive updates
 
     return () => clearInterval(interval);
-  }, [workflowId]);
+  }, [actualWorkflowId, creatingWorkflow]);
 
-  if (loading) {
+  if (loading || creatingWorkflow) {
     return (
       <EuiEmptyPrompt
         icon={<EuiLoadingSpinner size="xl" />}
-        title={<h2>Initializing Agent Foundry</h2>}
+        title={<h2>{creatingWorkflow ? 'Creating Agent Workflow...' : 'Initializing Agent Foundry'}</h2>}
         body={
           <EuiText color="subdued">
-            <p>Connecting to Elasticsearch and Kibana...</p>
+            <p>{creatingWorkflow ? 'Setting up your agent pipeline...' : 'Connecting to Elasticsearch and Kibana...'}</p>
           </EuiText>
         }
       />
@@ -82,21 +145,25 @@ const WorkflowProgress: React.FC = () => {
 
   if (!workflow) {
     return (
-      <EuiEmptyPrompt
-        color="danger"
-        iconType="alert"
-        title={<h2>Workflow Not Found</h2>}
-        body={
-          <EuiText>
-            <p>Could not find workflow with ID: {workflowId}</p>
-          </EuiText>
-        }
-        actions={
-          <EuiButton fill onClick={() => navigate('/')}>
-            Return to Dashboard
-          </EuiButton>
-        }
-      />
+      <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '8px' }}>
+        <EuiPanel paddingSize="m">
+          <EuiFlexGroup direction="column" alignItems="center" gutterSize="m">
+            <EuiFlexItem>
+              <EuiLoadingSpinner size="xl" />
+            </EuiFlexItem>
+            <EuiFlexItem>
+              <EuiTitle size="m">
+                <h2>Starting Workflow...</h2>
+              </EuiTitle>
+            </EuiFlexItem>
+            <EuiFlexItem>
+              <EuiText color="subdued" textAlign="center">
+                <p>Initializing agent creation pipeline</p>
+              </EuiText>
+            </EuiFlexItem>
+          </EuiFlexGroup>
+        </EuiPanel>
+      </div>
     );
   }
 
@@ -159,6 +226,76 @@ const WorkflowProgress: React.FC = () => {
           </EuiFlexGroup>
         </EuiFlexItem>
       </EuiFlexGroup>
+
+      {/* Configuration Summary */}
+      {config && (
+        <>
+          <EuiPanel paddingSize="s" style={{ background: '#F7F8FC', border: '1px solid #D3DAE6' }}>
+            <EuiFlexGroup gutterSize="s" alignItems="center">
+              <EuiFlexItem grow={false}>
+                <EuiIcon type="gear" size="m" color={foundryColors.primary} />
+              </EuiFlexItem>
+              <EuiFlexItem>
+                <EuiTitle size="xxs">
+                  <h4 style={{ margin: 0 }}>Configuration</h4>
+                </EuiTitle>
+              </EuiFlexItem>
+            </EuiFlexGroup>
+            <EuiSpacer size="xs" />
+            <EuiFlexGroup gutterSize="s" wrap>
+              <EuiFlexItem grow={false}>
+                <EuiFlexGroup gutterSize="xs" alignItems="center">
+                  <EuiFlexItem grow={false}>
+                    <EuiIcon type="database" size="s" />
+                  </EuiFlexItem>
+                  <EuiFlexItem grow={false}>
+                    <EuiText size="xs">
+                      <strong>Index:</strong> {config.index_name}
+                    </EuiText>
+                  </EuiFlexItem>
+                </EuiFlexGroup>
+              </EuiFlexItem>
+              <EuiFlexItem grow={false}>
+                <EuiFlexGroup gutterSize="xs" alignItems="center">
+                  <EuiFlexItem grow={false}>
+                    <EuiIcon type="beaker" size="s" />
+                  </EuiFlexItem>
+                  <EuiFlexItem grow={false}>
+                    <EuiText size="xs">
+                      <strong>Template:</strong> {config.template_type}
+                    </EuiText>
+                  </EuiFlexItem>
+                </EuiFlexGroup>
+              </EuiFlexItem>
+              <EuiFlexItem grow={false}>
+                <EuiFlexGroup gutterSize="xs" alignItems="center">
+                  <EuiFlexItem grow={false}>
+                    <EuiIcon type="tag" size="s" />
+                  </EuiFlexItem>
+                  <EuiFlexItem grow={false}>
+                    <EuiText size="xs">
+                      <strong>Agent:</strong> {config.agent_name}
+                    </EuiText>
+                  </EuiFlexItem>
+                </EuiFlexGroup>
+              </EuiFlexItem>
+              <EuiFlexItem grow={false}>
+                <EuiFlexGroup gutterSize="xs" alignItems="center">
+                  <EuiFlexItem grow={false}>
+                    <EuiIcon type="globe" size="s" />
+                  </EuiFlexItem>
+                  <EuiFlexItem grow={false}>
+                    <EuiText size="xs">
+                      <strong>Domain:</strong> {config.domain}
+                    </EuiText>
+                  </EuiFlexItem>
+                </EuiFlexGroup>
+              </EuiFlexItem>
+            </EuiFlexGroup>
+          </EuiPanel>
+          <EuiSpacer size="s" />
+        </>
+      )}
 
       {/* Compact Progress Bar */}
       <EuiProgress
@@ -289,6 +426,47 @@ const WorkflowProgress: React.FC = () => {
       </EuiFlexGroup>
 
       <EuiSpacer size="s" />
+
+      {/* API Activity Log */}
+      {apiLogs.length > 0 && (
+        <>
+          <EuiPanel paddingSize="s" style={{ background: '#FFF9E8', border: '1px solid #FEC514' }}>
+            <EuiFlexGroup alignItems="center" gutterSize="xs">
+              <EuiFlexItem grow={false}>
+                <EuiIcon type="bolt" size="m" style={{ color: '#FEC514' }} />
+              </EuiFlexItem>
+              <EuiFlexItem>
+                <EuiTitle size="xs">
+                  <h3 style={{ color: '#000', margin: 0 }}>API Activity Log</h3>
+                </EuiTitle>
+              </EuiFlexItem>
+              <EuiFlexItem grow={false}>
+                <EuiHealth color="success" style={{ fontSize: '11px' }}>
+                  Live
+                </EuiHealth>
+              </EuiFlexItem>
+            </EuiFlexGroup>
+            <EuiSpacer size="xs" />
+            <div style={{ 
+              background: '#FFFFFF', 
+              padding: '8px', 
+              borderRadius: '4px',
+              maxHeight: '120px',
+              overflowY: 'auto',
+              fontFamily: 'monospace',
+              fontSize: '11px',
+              border: '1px solid #D3DAE6'
+            }}>
+              {apiLogs.map((log, idx) => (
+                <div key={idx} style={{ marginBottom: '2px', color: '#343741' }}>
+                  {log}
+                </div>
+              ))}
+            </div>
+          </EuiPanel>
+          <EuiSpacer size="s" />
+        </>
+      )}
 
       {/* ES|QL Code Preview - Compact */}
       <EuiPanel paddingSize="s" style={{ background: '#1D1E24' }}>
