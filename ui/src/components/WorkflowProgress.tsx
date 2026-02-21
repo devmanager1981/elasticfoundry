@@ -178,6 +178,38 @@ const WorkflowProgress: React.FC = () => {
   
   // Only show completed phases + current phase (hide future phases)
   const visiblePhases = workflow.phases.slice(0, visiblePhaseCount);
+  
+  // Extract ES|QL query from Tool Registration phase logs
+  const toolRegistrationPhase = workflow.phases.find(p => p.name === 'Tool Registration');
+  let esqlQuery = '';
+  if (toolRegistrationPhase && toolRegistrationPhase.logs) {
+    const logs = toolRegistrationPhase.logs.join('\n');
+    const startMarker = '===ESQL_START===';
+    const endMarker = '===ESQL_END===';
+    const startIndex = logs.indexOf(startMarker);
+    const endIndex = logs.indexOf(endMarker);
+    
+    if (startIndex !== -1 && endIndex !== -1) {
+      esqlQuery = logs.substring(startIndex + startMarker.length, endIndex).trim();
+    }
+  }
+  
+  // Extract phase details for display
+  const getPhaseDetails = (phase: Phase): string => {
+    if (phase.name === 'Infrastructure Setup') {
+      // Extract field count from logs
+      const fieldMatch = phase.logs.join('\n').match(/(\d+) fields detected/);
+      if (fieldMatch) return `${fieldMatch[1]} fields detected`;
+    } else if (phase.name === 'Tool Registration') {
+      // Show ES|QL indicator
+      if (esqlQuery) return 'ES|QL query generated';
+    } else if (phase.name === 'Agent Creation') {
+      // Extract tool count from logs
+      const toolMatch = phase.logs.join('\n').match(/created with (\d+) tools/);
+      if (toolMatch) return `${toolMatch[1]} tools configured`;
+    }
+    return '';
+  };
 
   const getStepStatus = (phaseStatus: string): 'complete' | 'loading' | 'danger' | 'incomplete' => {
     switch (phaseStatus) {
@@ -348,18 +380,100 @@ const WorkflowProgress: React.FC = () => {
               </EuiFlexItem>
               {workflow.endpoint_url && (
                 <EuiFlexItem grow={false}>
+                  {/* Priority 4: Enhanced Kibana button */}
                   <EuiButton
-                    size="s"
+                    size="m"
                     fill
                     iconType="popout"
                     href={workflow.endpoint_url}
                     target="_blank"
-                    style={{ background: foundryColors.primary }}
+                    style={{ 
+                      background: foundryColors.primary,
+                      fontWeight: 600,
+                      boxShadow: '0 4px 12px rgba(0, 85, 255, 0.3)'
+                    }}
                   >
-                    Open in Kibana
+                    🚀 Open in Kibana
                   </EuiButton>
                 </EuiFlexItem>
               )}
+            </EuiFlexGroup>
+          </EuiPanel>
+          <EuiSpacer size="s" />
+        </>
+      )}
+
+      {/* Priority 2: ES|QL Query Hero Panel */}
+      {esqlQuery && toolRegistrationPhase && (
+        <>
+          <EuiPanel 
+            paddingSize="m" 
+            style={{ 
+              background: 'linear-gradient(135deg, #1a1d24 0%, #2d3139 100%)',
+              border: `3px solid ${foundryColors.accent}`,
+              boxShadow: `0 8px 24px ${foundryColors.accent}40`
+            }}
+          >
+            <EuiFlexGroup alignItems="center" gutterSize="s">
+              <EuiFlexItem grow={false}>
+                <EuiIcon type="console" size="xl" style={{ color: foundryColors.accent }} />
+              </EuiFlexItem>
+              <EuiFlexItem>
+                <EuiTitle size="s">
+                  <h2 style={{ color: '#FFFFFF', margin: 0 }}>⚡ Generated ES|QL Query</h2>
+                </EuiTitle>
+                <EuiText size="xs" style={{ color: 'rgba(255, 255, 255, 0.7)', marginTop: '4px' }}>
+                  Production-grade query with aggregations, filtering, and intelligent field selection
+                </EuiText>
+              </EuiFlexItem>
+              <EuiFlexItem grow={false}>
+                <EuiBadge 
+                  color="hollow" 
+                  style={{ 
+                    background: foundryColors.accent, 
+                    color: '#FFF',
+                    fontSize: '12px',
+                    fontWeight: 600
+                  }}
+                >
+                  ES|QL
+                </EuiBadge>
+              </EuiFlexItem>
+            </EuiFlexGroup>
+            <EuiSpacer size="m" />
+            <EuiCodeBlock
+              language="esql"
+              fontSize="m"
+              paddingSize="m"
+              isCopyable
+              transparentBackground
+              style={{ 
+                background: '#000000', 
+                color: '#00BFB3',
+                border: '1px solid rgba(240, 78, 152, 0.3)',
+                fontFamily: 'Monaco, Consolas, monospace',
+                lineHeight: '1.6'
+              }}
+            >
+              {esqlQuery}
+            </EuiCodeBlock>
+            <EuiSpacer size="s" />
+            <EuiFlexGroup gutterSize="xs" wrap>
+              <EuiFlexItem grow={false}>
+                <EuiBadge color="hollow" iconType="check" style={{ background: 'rgba(0, 191, 179, 0.2)', color: '#00BFB3' }}>
+                  Aggregations
+                </EuiBadge>
+              </EuiFlexItem>
+              <EuiFlexItem grow={false}>
+                <EuiBadge color="hollow" iconType="check" style={{ background: 'rgba(0, 191, 179, 0.2)', color: '#00BFB3' }}>
+                  Date Filtering
+                </EuiBadge>
+              </EuiFlexItem>
+              <EuiFlexItem grow={false}>
+                <EuiBadge color="hollow" iconType="check" style={{ background: 'rgba(0, 191, 179, 0.2)', color: '#00BFB3' }}>
+                  Smart Field Selection
+                </EuiBadge>
+              </EuiFlexItem>
             </EuiFlexGroup>
           </EuiPanel>
           <EuiSpacer size="s" />
@@ -439,6 +553,14 @@ const WorkflowProgress: React.FC = () => {
                       {phase.message}
                     </EuiText>
                   </EuiFlexItem>
+                  {/* Priority 3: Show phase details */}
+                  {getPhaseDetails(phase) && (
+                    <EuiFlexItem grow={false}>
+                      <EuiBadge color="hollow" style={{ fontSize: '10px' }}>
+                        {getPhaseDetails(phase)}
+                      </EuiBadge>
+                    </EuiFlexItem>
+                  )}
                 </EuiFlexGroup>
               </EuiPanel>
             </EuiFlexItem>

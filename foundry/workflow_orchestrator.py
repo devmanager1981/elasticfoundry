@@ -265,6 +265,15 @@ class WorkflowOrchestrator:
         phase.logs.append(f"-> Optimizing query for {template_type} agent template...")
         phase.logs.append("-> This tool enables intelligent queries with aggregations and filtering...")
         
+        # Generate the ES|QL query
+        esql_query = self.skill_generator.build_template_query(index_name, template_type, schema)
+        
+        # Log the generated ES|QL query with special marker for UI extraction
+        phase.logs.append("-> Generated ES|QL Query:")
+        phase.logs.append("===ESQL_START===")
+        phase.logs.append(esql_query)
+        phase.logs.append("===ESQL_END===")
+        
         print(f"[Tool Registration] Registering tool for index: {index_name}, template: {template_type}")
         result = self.skill_generator.register_search_tool(index_name, template_type, schema)
         
