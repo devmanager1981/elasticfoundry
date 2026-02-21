@@ -235,6 +235,9 @@ class IngestManager:
             
             success, failed = bulk(self.client, actions, raise_on_error=False)
             
+            # Force refresh to make documents immediately searchable
+            self.client.indices.refresh(index=index_name)
+            
             print(f"Upload result: {success} succeeded, {len(failed) if failed else 0} failed")
             
             if failed:
