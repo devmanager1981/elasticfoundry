@@ -15,7 +15,7 @@ Elastic Agent Foundry is an automated platform that transforms raw data (CSV, JS
 - Real-time workflow orchestration with detailed logging
 - Zero-code agent deployment to Kibana Agent Builder
 
-**Impact:** Democratizes AI agent creation for developers, analysts, and business users - no Elasticsearch expertise required.
+**Impact:** Democratizes AI agent creation for developers, analysts, and business users - no  expertise required.
 
 ## 🏗️ Architecture
 
@@ -201,16 +201,6 @@ ElasticFoundry/
 
 [Link to 3-minute demo video - to be added]
 
-**Video highlights:**
-- 0:00-0:30: Upload finance_transactions.csv, show schema detection
-- 0:30-1:00: Select Fraud Detection template, configure agent
-- 1:00-2:00: Watch real-time workflow with detailed logs
-- 2:00-2:30: Test agent with live queries in Kibana
-- 2:30-3:00: Show ES|QL query execution and results
-
-## 🤝 Contributing
-
-This project was built for the Elastic Search AI Hackathon. Contributions welcome!
 
 **Key areas for enhancement:**
 - Additional industry templates (Retail, Legal, Manufacturing)
@@ -235,12 +225,11 @@ Built with:
 ## 📞 Support
 
 For issues or questions:
-1. Check the [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for common workflows
-2. Review workflow logs in the UI for troubleshooting
-3. Verify `.env` configuration matches your Elastic deployment
+1. Review workflow logs in the UI for troubleshooting
+2. Verify `.env` configuration matches your Elastic deployment
 
 ---
 
-**Built for Elastic Search AI Hackathon 2024**
+**Built for Elastic Search AI Hackathon **
 
 *Transforming data into intelligent agents, one upload at a time.* 🚀

@@ -28,6 +28,7 @@ npm-debug.log*
 .idea/
 *.swp
 *.swo
+.kiro/
 
 # Build outputs
 ui/build/
@@ -45,24 +46,43 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
-outputr12.txt
-r1
-r12.py
 
 # Test data (keep samples)
 data/raw/
 
-# Documentation drafts (keep final versions)
+# Scratch and test files
+client_connection.py
+register_tool.py
+test_index_name_fix.py
+r1
+r12.py
+outputr12.txt
+
+# Documentation drafts and internal notes
 feed1.txt
 feed2.txt
 uifeedback.txt
 uifeed3.txt
 hackathonrules.txt
 ideadetails.txt
+Technical.txt
 admin.html
+DEMO_SCRIPT.md
+GIT_CLEANUP.md
+SUBMISSION_CHECKLIST.md
+TESTING_GUIDE.md
+INDUSTRY_TEMPLATES_COMPLETE.md
 *_SUMMARY.md
 *_UPDATE.md
+*_REDESIGN.md
 BEFORE_AFTER_UI.md
 STATUS_AND_FIXES.md
 AGENT_TESTING_ISSUE.md
 DEPLOYMENT_CHECKLIST.md
+UI_COMPACT_REDESIGN.md
+UI_VIBRANT_REDESIGN.md
+INDEX_NAME_FIX_SUMMARY.md
+HORIZONTAL_PHASES_UPDATE.md
+PRODUCTION_ENHANCEMENTS_SUMMARY.md
+UI_IMPROVEMENTS_SUMMARY.md
+UI_VIBRANT_REDESIGN_SUMMARY.md
