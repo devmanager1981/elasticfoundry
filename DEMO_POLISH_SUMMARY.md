@@ -131,10 +131,13 @@ All Option B priorities have been successfully implemented to address the hackat
 - [ ] Select a template (e.g., FraudDetection, MarketIntelligence)
 - [ ] Click "Create Agent"
 - [ ] Verify phases appear one at a time (not all at once)
-- [ ] Verify ES|QL query panel appears prominently
+- [ ] Verify ES|QL query panel appears prominently (and is collapsible)
 - [ ] Verify phase details show (field count, tool count)
 - [ ] Verify "🚀 Open in Kibana" button is prominent
 - [ ] Click Kibana button and verify agent exists
+- [ ] Verify NO "already exists" message appears for new agents
+- [ ] Verify ES|QL queries are complex (with aggregations, not just FROM/LIMIT)
+- [ ] Verify logs sections are collapsible and don't clutter the screen
 
 ---
 
@@ -169,11 +172,42 @@ All Option B priorities have been successfully implemented to address the hackat
 
 ---
 
+---
+
+## ✅ Additional Fixes (COMPLETED)
+
+### Fix 1: Delete Existing Agents Before Creation
+**Problem:** Agent creation showed "already exists" message even for new agents because agent IDs are deterministic and previous agents remained in Kibana.
+
+**Solution:** Modified `agent_config.py` to check if agent exists and delete it before creating a new one. This ensures fresh creation each time and eliminates the confusing "already exists" message.
+
+**Files Changed:** `foundry/agent_config.py`
+
+### Fix 2: Fetch Schema from Existing Index
+**Problem:** ES|QL queries were showing as simple `FROM table | LIMIT 100` instead of complex queries with aggregations because schema wasn't being passed when creating from UI.
+
+**Solution:** Modified `workflow_orchestrator.py` to fetch schema from existing index mapping when data is not provided. This ensures complex ES|QL queries are generated even when using existing indices.
+
+**Files Changed:** `foundry/workflow_orchestrator.py`
+
+### Fix 3: Collapsible Accordions for Screen Sanity
+**Problem:** Large ES|QL and logs sections cluttered the screen, making it hard to focus on the workflow progress.
+
+**Solution:** Converted three sections to collapsible accordions using `EuiAccordion`:
+- ES|QL Hero Panel: Initially expanded (to showcase the query)
+- ES|QL Execution Log: Initially collapsed (detailed logs)
+- API Activity Log: Initially collapsed (technical details)
+
+**Files Changed:** `ui/src/components/WorkflowProgress.tsx`
+
+---
+
 ## Commit History:
 
 ```
 df9047f - feat(demo-polish): Priority 1 - Sequential phase progression with animations
 8516015 - feat(demo-polish): Priorities 2,3,4 - ES|QL hero panel, phase details, enhanced Kibana button
+39c905a - fix: Delete existing agents, fetch schema from index, add collapsible accordions
 ```
 
 ---
@@ -182,6 +216,7 @@ df9047f - feat(demo-polish): Priority 1 - Sequential phase progression with anim
 
 ```
 Branch: feature/demo-polish
-Status: All Option B priorities complete
+Status: All Option B priorities + 3 additional fixes complete
 Ready for: Testing and merge to main
+Build: Successful (UI compiled with no errors)
 ```
