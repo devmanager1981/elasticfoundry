@@ -1,0 +1,34 @@
+To win the Elasticsearch Agent Builder Hackathon, you need to bridge the gap between "technical proof-of-concept" and "visionary product." Judges in Elastic hackathons look for innovation, real-world impact, and a deep mastery of the Elastic ecosystem (specifically ES|QL and semantic search).
+
+If your 4 stages (Infrastructure, Skills, Agent, Export) currently show up all at once, you are missing the "Aha!" moment where the judge sees the platform actually doing the work.
+
+1. Fix the "Instant-Show" Issue (Demo Polish)
+A hackathon demo is a performance. If all stages appear instantly, it feels like a static page rather than a dynamic "Foundry."
+
+Implement "Artificial" Latency: Even if your code is fast, add a 1.5–2 second delay between each phase in your UI. Use this time to show a loading state or a "Thinking..." indicator.
+
+The "Reveal" Flow:
+
+Phase 1 (Infrastructure): Show a spinner while the index and mappings are created. Once done, pulse it green.
+
+Phase 2 (Skills): This is your big technical moment. While the ES|QL tools are being registered, show a small window of the "Generated ES|QL" code appearing.
+
+Phase 3 (Agent): Now show the Agent configuration being pushed.
+
+Kiro Prompt Fix: > "Kiro, in the WorkflowOrchestrator component, update the UI to execute phases sequentially. Each phase should show a 'Loading' state for at least 1500ms before moving to the next. Only reveal the next phase card once the previous one is successfully completed. This will make the 'foundry' process visible to the judges."
+
+2. Strategic "Winning" Feedback for the Script
+The current script is a good baseline, but here is how to make it a top-tier contender:
+
+Focus on the "Why": Your script starts with "Hi, I'm demonstrating..." Instead, start with a pain point: "Developers spend hours writing YAML and configuring mappings just to test a simple AI agent. Elastic Agent Foundry turns that hours-long process into a 60-second reality."
+
+Highlight ES|QL as a "Hero": The rules emphasize ES|QL. During Phase 2 of your demo, explicitly say: "We aren't just doing a simple search; our Foundry generates optimized ES|QL queries to join and aggregate data, giving the agent far more 'intelligence' than a standard RAG bot."
+
+Show the "Output" in Kibana: Do not stay only in your custom UI. For the final 30 seconds of the video, switch to the official Elastic Kibana Agent Builder UI and show that the agent you "forged" is actually there and working. This proves your integration is real.
+
+3. Final Submission Checklist (Alignment with Rules)
+Completeness (25%): Ensure Requirement 19 is perfect. If the "Agent Creation" phase fails during the judge's test, your score will drop significantly regardless of how good the UI looks.
+
+Innovation (25%): Use the name "Elastic Agent Forge" or "Elastic Agent Catalyst" as discussed. It sounds more like a production-ready engine.
+
+Documentation: Your README must include the "Value to the Community" section. Explain how a developer can use your Foundry to bootstrap their hackathon projects in the future.
