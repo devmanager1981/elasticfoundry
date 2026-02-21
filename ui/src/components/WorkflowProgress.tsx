@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import {
-  EuiCodeBlock,
   EuiSpacer,
   EuiTitle,
   EuiText,
@@ -194,19 +193,6 @@ const WorkflowProgress: React.FC = () => {
       if (toolMatch) return `${toolMatch[1]} tools configured`;
     }
     return '';
-  };
-
-  const getStepStatus = (phaseStatus: string): 'complete' | 'loading' | 'danger' | 'incomplete' => {
-    switch (phaseStatus) {
-      case 'completed':
-        return 'complete';
-      case 'in_progress':
-        return 'loading';
-      case 'failed':
-        return 'danger';
-      default:
-        return 'incomplete';
-    }
   };
 
   return (
