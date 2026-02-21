@@ -190,18 +190,31 @@ async def get_workflow_status(workflow_id: str):
 async def list_agents():
     """List all created agents"""
     try:
-        # For now, return agents from completed workflows
-        agents = []
+        # Use dict to deduplicate by agent_id, keeping most recent
+        agents_dict = {}
         for workflow_id, workflow in orchestrator.workflows.items():
             if workflow.overall_status == "completed" and workflow.agent_id:
-                agents.append({
-                    "id": workflow.agent_id,
-                    "name": workflow.agent_id.replace('_', ' ').title(),
-                    "template": "Analyzer",  # Would need to track this
+                agent_id = workflow.agent_id
+                agent_data = {
+                    "id": agent_id,
+                    "name": workflow.config.get("agent_name", agent_id.replace('_', ' ').title()),
+                    "template": workflow.config.get("template_type", "Analyzer"),
                     "status": "active",
-                    "created": workflow.phases[0].timestamp.isoformat() if workflow.phases else None
-                })
-        return agents
+                    "created": workflow.phases[0].timestamp.isoformat() if workflow.phases else None,
+                    "endpoint_url": workflow.endpoint_url
+                }
+                
+                # Keep most recent (compare timestamps if agent already exists)
+                if agent_id not in agents_dict:
+                    agents_dict[agent_id] = agent_data
+                else:
+                    # Compare timestamps and keep newer
+                    existing_created = agents_dict[agent_id]["created"]
+                    new_created = agent_data["created"]
+                    if new_created and (not existing_created or new_created > existing_created):
+                        agents_dict[agent_id] = agent_data
+        
+        return list(agents_dict.values())
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

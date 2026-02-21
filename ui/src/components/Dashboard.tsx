@@ -24,6 +24,7 @@ interface Agent {
   template: string;
   status: string;
   created: string;
+  endpoint_url?: string;
 }
 
 const Dashboard: React.FC = () => {
@@ -80,18 +81,20 @@ const Dashboard: React.FC = () => {
       field: 'id' as keyof Agent,
       name: 'Actions',
       width: '15%',
-      actions: [
-        {
-          name: 'Open in Kibana',
-          description: 'Open agent in Kibana Agent Builder',
-          icon: 'popout',
-          type: 'icon',
-          onClick: (agent: Agent) => {
-            const kibanaUrl = process.env.REACT_APP_KIBANA_URL || 'http://localhost:5601';
-            window.open(`${kibanaUrl}/app/agent_builder/${agent.id}`, '_blank');
-          },
-        },
-      ],
+      render: (id: string, agent: Agent) => (
+        <EuiButton
+          size="s"
+          iconType="popout"
+          onClick={() => {
+            // Use endpoint_url if available, otherwise construct from Kibana URL
+            const url = agent.endpoint_url || 
+              `${process.env.REACT_APP_KIBANA_URL || 'http://localhost:5601'}/app/management/insightsAndAlerting/agentBuilder/${id}`;
+            window.open(url, '_blank');
+          }}
+        >
+          Open
+        </EuiButton>
+      ),
     },
   ];
 

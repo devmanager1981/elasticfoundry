@@ -286,6 +286,14 @@ const WorkflowProgress: React.FC = () => {
                 <li key={idx}>{error}</li>
               ))}
             </ul>
+            <EuiSpacer size="s" />
+            <EuiButton
+              size="s"
+              iconType="home"
+              onClick={() => navigate('/')}
+            >
+              Go Home
+            </EuiButton>
           </EuiCallOut>
           <EuiSpacer size="s" />
         </>
@@ -310,25 +318,37 @@ const WorkflowProgress: React.FC = () => {
                   <strong>Agent Created:</strong> {workflow.agent_id}
                 </EuiText>
               </EuiFlexItem>
-              {workflow.endpoint_url && (
-                <EuiFlexItem grow={false}>
-                  {/* Priority 4: Enhanced Kibana button */}
-                  <EuiButton
-                    size="m"
-                    fill
-                    iconType="popout"
-                    href={workflow.endpoint_url}
-                    target="_blank"
-                    style={{ 
-                      background: foundryColors.primary,
-                      fontWeight: 600,
-                      boxShadow: '0 4px 12px rgba(0, 85, 255, 0.3)'
-                    }}
-                  >
-                    🚀 Open in Kibana
-                  </EuiButton>
-                </EuiFlexItem>
-              )}
+              <EuiFlexItem grow={false}>
+                <EuiFlexGroup gutterSize="s">
+                  {workflow.endpoint_url && (
+                    <EuiFlexItem grow={false}>
+                      <EuiButton
+                        size="m"
+                        fill
+                        iconType="popout"
+                        href={workflow.endpoint_url}
+                        target="_blank"
+                        style={{ 
+                          background: foundryColors.primary,
+                          fontWeight: 600,
+                          boxShadow: '0 4px 12px rgba(0, 85, 255, 0.3)'
+                        }}
+                      >
+                        🚀 Open in Kibana
+                      </EuiButton>
+                    </EuiFlexItem>
+                  )}
+                  <EuiFlexItem grow={false}>
+                    <EuiButton
+                      size="m"
+                      iconType="home"
+                      onClick={() => navigate('/')}
+                    >
+                      Go Home
+                    </EuiButton>
+                  </EuiFlexItem>
+                </EuiFlexGroup>
+              </EuiFlexItem>
             </EuiFlexGroup>
           </EuiPanel>
           <EuiSpacer size="s" />
