@@ -1,0 +1,51 @@
+transaction_id,amount,merchant,category,location,timestamp,user_id,status,card_type,ip_address,device
+TXN001,1250.5,Amazon,retail,New York,2024-01-15T10:30:00Z,USER123,completed,Visa,192.168.1.1,iPhone
+TXN002,45.99,Starbucks,food,San Francisco,2024-01-15T11:45:00Z,USER456,completed,Mastercard,172.16.0.5,Android
+TXN003,8500.0,Tesla,automotive,Los Angeles,2024-01-15T14:20:00Z,USER789,completed,Amex,8.8.8.8,Macbook
+TXN004,25.0,Netflix,entertainment,Chicago,2024-01-15T16:00:00Z,USER123,completed,Visa,192.168.1.1,iPhone
+TXN005,15000.0,Unknown Merchant,other,Moscow,2024-01-15T18:30:00Z,USER456,flagged,Mastercard,95.161.225.1,Windows
+TXN006,350.75,Whole Foods,grocery,Seattle,2024-01-16T09:15:00Z,USER789,completed,Amex,8.8.8.8,Macbook
+TXN007,99.99,Apple Store,electronics,Boston,2024-01-16T12:00:00Z,USER123,completed,Visa,192.168.1.1,iPhone
+TXN008,5000.0,Wire Transfer,transfer,Unknown,2024-01-16T15:45:00Z,USER456,pending,Bank,Unknown,Web
+TXN009,75.5,Shell Gas,fuel,Miami,2024-01-16T17:30:00Z,USER789,completed,Amex,8.8.8.8,Macbook
+TXN010,12000.0,Luxury Watches,retail,Dubai,2024-01-16T20:00:00Z,USER123,flagged,Visa,185.220.101.1,Android
+TXN011,1330.11,Costco,grocery,Sydney,2024-01-15T11:00:00Z,USER123,completed,Visa,199.173.104.230,Windows
+TXN012,1183.12,Walmart,entertainment,Austin,2024-01-15T12:00:00Z,USER003,completed,Visa,20.12.228.165,Macbook
+TXN013,1266.27,Costco,food,London,2024-01-15T13:00:00Z,USER789,completed,Visa,61.25.8.246,Windows
+TXN014,1187.19,Uber,entertainment,Toronto,2024-01-15T14:00:00Z,USER003,completed,Mastercard,99.137.26.32,Android
+TXN015,397.01,Steam,retail,Berlin,2024-01-15T15:00:00Z,USER003,completed,Amex,217.202.88.158,Web
+TXN016,860.24,Costco,food,Paris,2024-01-15T16:00:00Z,USER789,completed,Mastercard,115.254.237.201,Windows
+TXN017,263.57,Costco,retail,Tokyo,2024-01-15T17:00:00Z,USER001,completed,Mastercard,255.58.226.110,Windows
+TXN018,147.3,Lyft,food,Toronto,2024-01-15T18:00:00Z,USER789,completed,Mastercard,170.75.24.249,Web
+TXN019,1151.75,Uber,travel,Tokyo,2024-01-15T19:00:00Z,USER003,completed,Visa,141.13.197.86,Android
+TXN020,779.98,Steam,grocery,London,2024-01-15T20:00:00Z,USER789,completed,Visa,115.87.117.181,iPhone
+TXN021,797.14,Target,entertainment,Paris,2024-01-15T21:00:00Z,USER456,completed,Visa,48.251.182.255,Android
+TXN022,1035.67,Starbucks,retail,Paris,2024-01-15T22:00:00Z,USER003,completed,Mastercard,83.54.99.130,Android
+TXN023,1671.58,Target,food,Berlin,2024-01-15T23:00:00Z,USER456,completed,Amex,173.104.181.75,Macbook
+TXN024,309.94,Starbucks,travel,Denver,2024-01-16T00:00:00Z,USER456,completed,Mastercard,181.250.128.235,Android
+TXN025,834.59,Best Buy,electronics,Denver,2024-01-16T01:00:00Z,USER003,completed,Mastercard,113.108.163.96,Windows
+TXN026,252.61,Costco,electronics,Toronto,2024-01-16T02:00:00Z,USER001,completed,Amex,221.15.218.153,Web
+TXN027,1515.42,Target,retail,Berlin,2024-01-16T03:00:00Z,USER456,completed,Mastercard,6.45.140.24,Macbook
+TXN028,1104.58,Best Buy,food,Toronto,2024-01-16T04:00:00Z,USER123,completed,Visa,172.225.179.130,Web
+TXN029,232.73,Uber,electronics,Sydney,2024-01-16T05:00:00Z,USER002,completed,Visa,60.244.131.105,Android
+TXN030,286.17,Lyft,grocery,Austin,2024-01-16T06:00:00Z,USER001,completed,Amex,126.211.168.52,Macbook
+TXN031,1424.36,Steam,retail,Austin,2024-01-16T07:00:00Z,USER002,completed,Visa,138.78.40.38,Windows
+TXN032,1864.86,Target,entertainment,Austin,2024-01-16T08:00:00Z,USER001,completed,Mastercard,76.98.108.191,Windows
+TXN033,1278.45,Amazon,entertainment,Tokyo,2024-01-16T09:00:00Z,USER123,completed,Amex,8.82.134.204,Macbook
+TXN034,1287.29,Uber,grocery,Austin,2024-01-16T10:00:00Z,USER001,completed,Amex,34.89.243.49,Web
+TXN035,784.41,Costco,electronics,Berlin,2024-01-16T11:00:00Z,USER123,completed,Mastercard,42.198.216.169,Macbook
+TXN036,676.05,Walmart,entertainment,Tokyo,2024-01-16T12:00:00Z,USER001,completed,Visa,197.7.30.107,Windows
+TXN037,589.92,Starbucks,food,Paris,2024-01-16T13:00:00Z,USER456,completed,Amex,236.153.55.158,Windows
+TXN038,610.74,Target,travel,Austin,2024-01-16T14:00:00Z,USER123,completed,Mastercard,128.150.33.218,Android
+TXN039,982.34,Amazon,travel,Sydney,2024-01-16T15:00:00Z,USER456,completed,Amex,171.255.24.132,iPhone
+TXN040,973.11,Uber,entertainment,Berlin,2024-01-16T16:00:00Z,USER002,completed,Visa,240.169.215.48,Macbook
+TXN041,1409.3,Uber,grocery,Sydney,2024-01-16T17:00:00Z,USER002,completed,Mastercard,47.168.150.75,Android
+TXN042,1742.36,Target,food,Toronto,2024-01-16T18:00:00Z,USER001,completed,Amex,36.232.244.49,Android
+TXN043,1107.29,Target,retail,Tokyo,2024-01-16T19:00:00Z,USER002,completed,Visa,104.52.145.47,Web
+TXN044,548.46,Best Buy,food,Toronto,2024-01-16T20:00:00Z,USER789,completed,Visa,111.222.252.73,Web
+TXN045,718.7765230904595,Airbnb,food,Reykjavik,2024-01-16T21:00:00Z,USER001,flagged,Mastercard,140.10.187.217,Macbook
+TXN046,840.0513802257447,Lyft,grocery,Hong Kong,2024-01-16T22:00:00Z,USER001,flagged,Visa,187.172.96.8,Macbook
+TXN047,523.7803905986864,Amazon,grocery,Hong Kong,2024-01-16T23:00:00Z,USER001,flagged,Mastercard,46.140.188.52,Web
+TXN048,73.41,Lyft,retail,Sydney,2024-01-17T00:00:00Z,USER789,completed,Mastercard,99.29.226.158,Windows
+TXN049,1539.94,Steam,food,Sydney,2024-01-17T01:00:00Z,USER001,completed,Mastercard,214.254.130.197,Macbook
+TXN050,1093.87,Target,food,London,2024-01-17T02:00:00Z,USER789,completed,Mastercard,217.60.180.90,Web
